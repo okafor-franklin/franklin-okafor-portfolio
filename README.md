@@ -15,8 +15,8 @@ A personal portfolio with a private admin dashboard. Plain HTML, CSS and JavaScr
 | --- | --- | --- |
 | 0 | Setup: GitHub, Supabase, Netlify | GitHub repository created. Code pushed. Supabase project created. Netlify not deployed yet. |
 | 1 | Design foundation: colours, fonts, light/dark mode, header, footer, home and contact pages | Done. Checked in light and dark, desktop and phone. |
-| 2 | Database and security rules | Written and tested on a local imitation of Supabase. **Not yet run on the real Supabase project.** |
-| 3 | Starter content | Written. Not yet run on the real project. |
+| 2 | Database and security rules | Done. Run on the real Supabase project. Security test: 9 of 9 PASS. |
+| 3 | Starter content | Done. Run on the real project. |
 | 4 | Public pages, read-only | Next |
 | 5 | Admin sign-in | |
 | 6 | Projects admin (publish, pin, reorder with up/down buttons, images) | |
@@ -70,7 +70,7 @@ Open **SQL Editor > New query**, paste one file at a time, and click **Run**. Th
 | Order | File | What it does |
 | --- | --- | --- |
 | 1 | `supabase/schema.sql` | Creates the tables, limits on field lengths, and the `is_admin()` check. Changes no security settings. |
-| 2 | `supabase/policies.sql` | Turns on Row Level Security for every table, adds the rules (public reads published items only, only the owner writes), and creates the `portfolio-media` image bucket with its rules. |
+| 2 | `supabase/policies.sql` | Turns on Row Level Security for every table, grants the table privileges (newer Supabase projects do not grant them automatically), adds the rules (public reads published items only, only the owner writes), and creates the `portfolio-media` image bucket with its rules. |
 | 3 | `supabase/make_admin.sql` | Marks your admin account as the owner. **Run it only after creating that user in step 3**, and edit the one line marked `EDIT THIS` to your admin email in the SQL Editor (do not save the change into the repository). If the placeholder is still there, or the user does not exist, it stops with an error. |
 | 4 | `supabase/seed.sql` | Adds starter content: your profile and email, GitHub and LinkedIn links, OfficeHour (published and pinned) and Velocity (draft). Skills, education and training are added **unpublished**. Safe to run twice. |
 | 5 | `supabase/tests.sql` | Security test. Pretends to be a signed-out visitor. Changes no data. |

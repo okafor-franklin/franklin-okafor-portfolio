@@ -30,6 +30,25 @@ revoke insert, update, delete, truncate on all tables in schema public from anon
 -- Nobody can touch site_admin through the API, including signed-in users.
 revoke all on public.site_admin from anon, authenticated;
 
+-- ---------- Table privileges (needed BEFORE the row rules below can apply) ----------
+-- Postgres checks two layers: privileges first, then RLS rules. Newer Supabase
+-- projects do not hand out table privileges automatically, so we grant them
+-- explicitly. RLS still decides which ROWS are allowed.
+--   anon          = signed-out visitor: may only try to READ (RLS limits it to published rows)
+--   authenticated = signed-in user: full access attempted, RLS lets only the admin through
+-- site_admin is deliberately left out of both lines.
+grant select on
+  public.profile, public.social_links, public.site_settings, public.projects,
+  public.project_images, public.skills, public.education, public.experience,
+  public.achievements, public.certifications, public.journal_posts
+to anon;
+
+grant select, insert, update, delete on
+  public.profile, public.social_links, public.site_settings, public.projects,
+  public.project_images, public.skills, public.education, public.experience,
+  public.achievements, public.certifications, public.journal_posts
+to authenticated;
+
 -- ---------- Public read rules ----------
 -- Always-visible content (single rows and links).
 drop policy if exists "public read profile" on public.profile;
