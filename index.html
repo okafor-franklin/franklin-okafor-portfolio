@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Franklin Okafor | Software and Security Portfolio</title>
+  <meta name="description" content="Franklin Okafor is a Computer Science student focused on full-stack web engineering, network security fundamentals and clean backend architecture.">
+  <script src="/js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <!-- Phase 1 sample: static content to check the design in both themes.
+         In Phase 4 this page reads the profile and featured projects from Supabase. -->
+    <section class="section">
+      <div class="container">
+        <span class="badge badge--dot">Computer Science &amp; Systems Development</span>
+        <h1 style="margin-top: 24px; max-width: 14em;">Building reliable software and secure systems.</h1>
+        <p class="lead" style="margin-top: 24px; max-width: 34em;">
+          I am Franklin Okafor, a Computer Science student focused on full-stack web engineering,
+          network security fundamentals, and clean backend architecture.
+        </p>
+        <div class="btn-row" style="margin-top: 32px;">
+          <a class="btn btn--primary" href="/projects">View Projects</a>
+          <a class="btn" href="/contact">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <h2>Featured Projects</h2>
+        <p class="muted" style="margin: 8px 0 32px; max-width: 32em;">
+          Selected technical builds. Projects appear here automatically once published from the admin dashboard.
+        </p>
+        <div class="card-grid">
+          <article class="card card--interactive project-card">
+            <div class="project-card__media mono">No screenshot uploaded yet</div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="mono muted">Web Application</span>
+                <span class="badge">In Development</span>
+              </div>
+              <h3 class="project-card__title">OfficeHour</h3>
+              <p class="muted">A student appointment scheduling system currently in development.</p>
+              <div class="tag-list"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Supabase</span></div>
+              <div class="project-card__footer">
+                <a href="/projects/officehour">View Case Study</a>
+                <span class="mono muted">Links pending</span>
+              </div>
+            </div>
+          </article>
+
+          <div class="card card--dashed">
+            <div class="empty-state" style="padding: 64px 24px;">
+              <h4 style="color: var(--on-surface);">Growing Project Archive</h4>
+              <p style="margin-top: 8px;">New builds appear here once published.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module">
+    import { renderChrome } from "/js/ui.js";
+    renderChrome("home");
+  </script>
+</body>
+</html>

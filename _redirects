@@ -1,0 +1,4 @@
+# Netlify redirect rules. Netlify already serves /about as about.html ("pretty URLs").
+# One page template handles every project, chosen by the slug in the address.
+/projects/:slug   /project.html?slug=:slug   200
+/journal/:slug    /journal-post.html?slug=:slug   200

@@ -1,0 +1,112 @@
+# Franklin Okafor Portfolio
+
+A personal portfolio with a private admin dashboard. Plain HTML, CSS and JavaScript, with Supabase for the database, sign-in and file storage, and Netlify for hosting. There is no framework and no build step.
+
+## How it works
+
+- Visitors see public pages that load **published** content from Supabase.
+- Franklin signs in at `/admin` to add, edit, publish, pin and delete content. No code changes.
+- **Row Level Security in Supabase** decides who can write. Hiding `/admin` is not the protection.
+- The contact page shows an email link (`mailto:`) and the public email address as plain text, so messages arrive in Franklin's normal inbox. There is no contact form, no messages table and no inbox. No phone number is shown.
+
+## Status
+
+| Phase | Goal | State |
+| --- | --- | --- |
+| 0 | Setup: GitHub, Supabase, Netlify | GitHub repository created. Code pushed. Supabase project created. Netlify not deployed yet. |
+| 1 | Design foundation: colours, fonts, light/dark mode, header, footer, home and contact pages | Done. Checked in light and dark, desktop and phone. |
+| 2 | Database and security rules | Written and tested on a local imitation of Supabase. **Not yet run on the real Supabase project.** |
+| 3 | Starter content | Written. Not yet run on the real project. |
+| 4 | Public pages, read-only | Next |
+| 5 | Admin sign-in | |
+| 6 | Projects admin (publish, pin, reorder with up/down buttons, images) | |
+| 7 | Other content admin (journal uses basic Markdown, sanitised before display) | |
+| 8 | Contact page | Done in Phase 1 (email link only) |
+| 9 | Polish and testing | |
+| 10 | Launch and upkeep | |
+
+## Folder layout
+
+```text
+portfolio/
+  index.html, contact.html, 404.html     public pages (more are added in Phase 4)
+  admin/                                 private dashboard pages (Phase 5 onward)
+  css/                                   tokens.css (colours, fonts, spacing), base.css, components.css
+  js/
+    config.js                            Supabase URL and publishable key
+    supabase-client.js                   shared Supabase connection
+    theme-init.js, theme.js              light/dark mode
+    ui.js                                shared header, footer, safe DOM helpers
+    public/                              one script per public page
+    admin/                               one script per admin page
+  supabase/                              the five SQL files (see step 4)
+  assets/images/                         static images (logo, favicon)
+  _redirects                             Netlify clean-address rules
+```
+
+## Setup, step by step
+
+### 1. GitHub
+
+The repository is `https://github.com/okafor-franklin/franklin-okafor-portfolio` (public). Every `git push` to `main` will redeploy the site once Netlify is connected.
+
+### 2. Supabase connection (Phase 0)
+
+1. In the Supabase dashboard, open **Project Settings > API** and copy the **Project URL** and the **Publishable key**.
+2. Put them in `js/config.js`.
+3. **Never** put the **secret key**, the old `service_role` key or the database password in any file in this repository.
+
+This is a plain static site with no build step, so environment variables such as `NEXT_PUBLIC_SUPABASE_URL` do not apply: the browser cannot read them. The two values live in `js/config.js` instead. They are safe to publish because Row Level Security limits what the publishable key can do.
+
+### 3. Lock down sign-ups, then create the admin account
+
+1. **Authentication > Providers > Email**: turn **off** "Allow new users to sign up".
+2. **Authentication > Users > Add user > Create new user**: enter your private admin email and a long, unique password, and tick **Auto Confirm User**. (The admin email is deliberately not written anywhere in this public repository.)
+
+### 4. Run the SQL files
+
+Open **SQL Editor > New query**, paste one file at a time, and click **Run**. The order matters.
+
+| Order | File | What it does |
+| --- | --- | --- |
+| 1 | `supabase/schema.sql` | Creates the tables, limits on field lengths, and the `is_admin()` check. Changes no security settings. |
+| 2 | `supabase/policies.sql` | Turns on Row Level Security for every table, adds the rules (public reads published items only, only the owner writes), and creates the `portfolio-media` image bucket with its rules. |
+| 3 | `supabase/make_admin.sql` | Marks your admin account as the owner. **Run it only after creating that user in step 3**, and edit the one line marked `EDIT THIS` to your admin email in the SQL Editor (do not save the change into the repository). If the placeholder is still there, or the user does not exist, it stops with an error. |
+| 4 | `supabase/seed.sql` | Adds starter content: your profile and email, GitHub and LinkedIn links, OfficeHour (published and pinned) and Velocity (draft). Skills, education and training are added **unpublished**. Safe to run twice. |
+| 5 | `supabase/tests.sql` | Security test. Pretends to be a signed-out visitor. Changes no data. |
+
+`tests.sql` returns a table of **9 rows, each starting with PASS**. Any FAIL or error means: stop and do not launch. What the nine checks show:
+
+| # | A visitor who is not signed in... | Proves |
+| --- | --- | --- |
+| 1 | cannot see draft projects | drafts are private |
+| 2 | cannot see unpublished skills | unpublished content is private |
+| 3 | cannot insert a project | the public cannot create content |
+| 4 | cannot update projects | the public cannot edit content |
+| 5 | cannot delete projects | the public cannot delete content |
+| 6 | cannot edit the profile | the profile is owner-only |
+| 7 | cannot read the admin list | nobody can see who the owner is |
+| 8 | cannot upload files | the public cannot upload to Storage |
+| 9 | cannot list stored files | the public cannot browse your storage |
+
+Two checks are done by hand: sign-ups are off (step 3), and later, when the admin exists in Phase 5, you can sign in and confirm you **can** add and edit a project.
+
+### 5. Deploy on Netlify
+
+1. Sign in at netlify.com, choose **Add new site > Import an existing project**, and pick this GitHub repository.
+2. Leave the build command empty and set the publish directory to `.` (the project root).
+3. Deploy. Netlify gives you a free `*.netlify.app` address. You can rename it under **Site configuration > Change site name**.
+
+## Things to know
+
+- **Draft images are not secret.** There is one public storage bucket. A draft project's screenshots are not listed anywhere, but anyone who has the exact image address can open it. Do not upload anything private as a draft screenshot. A private bucket can be added later if needed.
+- **Supabase Free plan pauses inactive projects.** Supabase pauses a Free project after about 7 days of low activity and emails the owner roughly a week before. A paused project's website stops loading content until you click **Resume project** in the dashboard. A paused project can be restored for up to one year, with its data. To avoid pausing: visit the site or the Supabase dashboard at least once a week (database requests from the site count as activity), or upgrade to the Pro plan, which is never paused. Check the current rules at [Supabase: Project pausing](https://supabase.com/docs/guides/platform/free-project-pausing).
+- **Placeholders stay hidden.** There is no photo and no final biography yet, so the photo and full biography are empty and pages hide them. The skills, education and training starter entries are unpublished. Publish them from the admin when they are accurate.
+- **No phone number.** None is stored or shown.
+
+## Rules for working in this repository
+
+- The repository is public. Never commit passwords, secret keys, the database password, `.env` files or anything private.
+- Only the Supabase URL and **publishable** key are committed, in `js/config.js`.
+- Content from the database is always inserted as text (`textContent`), never as raw HTML. Journal Markdown will be sanitised before it is displayed.
+- Work on a branch per phase and merge to `main` when the phase check passes.
