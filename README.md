@@ -53,7 +53,7 @@ The repository is `https://github.com/okafor-franklin/franklin-okafor-portfolio`
 ### 2. Supabase connection (Phase 0)
 
 1. In the Supabase dashboard, open **Project Settings > API** and copy the **Project URL** and the **Publishable key**.
-2. Put them in `js/config.js`.
+2. Put them in `js/config.js`. **Done** for this project (the `supabase-js` library is pinned to version 2.120.0 in `js/supabase-client.js`, which supports publishable keys).
 3. **Never** put the **secret key**, the old `service_role` key or the database password in any file in this repository.
 
 This is a plain static site with no build step, so environment variables such as `NEXT_PUBLIC_SUPABASE_URL` do not apply: the browser cannot read them. The two values live in `js/config.js` instead. They are safe to publish because Row Level Security limits what the publishable key can do.

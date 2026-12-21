@@ -1,9 +1,13 @@
-// Project settings. Safe to commit: the anon key is public by design.
+// Project settings. Safe to commit: the Supabase URL and the PUBLISHABLE key are public by design.
 // Row Level Security in Supabase (see supabase/policies.sql) is what protects the data.
-// NEVER put the service_role key in this file or anywhere in this repository.
+// NEVER put a Supabase SECRET key, the old service_role key or the database password in this
+// file or anywhere in this repository.
+//
+// This is a static site with no build step, so environment variables (such as the
+// NEXT_PUBLIC_ ones used by Next.js) do not apply. The two values live here instead.
 
-export const SUPABASE_URL = "https://YOUR-PROJECT-REF.supabase.co";
-export const SUPABASE_ANON_KEY = "YOUR-ANON-PUBLIC-KEY";
+export const SUPABASE_URL = "https://ehypixamvftlpywfosos.supabase.co";
+export const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_-WDl8WN0M4wY-JGNh2Z_lQ_dMTMDQUn";
 
 // Used until the profile row loads from Supabase, or if it fails to load.
 export const FALLBACK = {
