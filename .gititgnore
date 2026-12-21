@@ -1,0 +1,8 @@
+# Secrets and local files. The Supabase publishable key is public, but nothing else should be committed.
+.env
+.env.*
+*.local
+.DS_Store
+node_modules/
+.netlify/
+*.log
