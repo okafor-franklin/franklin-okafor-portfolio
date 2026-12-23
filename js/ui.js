@@ -35,6 +35,15 @@ export function safeUrl(value) {
   }
 }
 
+/** Turn plain text into paragraphs (blank line = new paragraph). Always inserted as text. */
+export function paragraphs(text) {
+  return String(text || "")
+    .split(/\n{2,}/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => el("p", { text: part }));
+}
+
 async function loadProfile() {
   if (!isConfigured) return { ...FALLBACK };
   const { data, error } = await supabase

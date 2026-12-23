@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Franklin Okafor</title>
+  <meta name="description" content="Software and systems projects by Franklin Okafor, with technologies, screenshots and case studies.">
+  <script src="/js/theme-init.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <span class="eyebrow">Selected work</span>
+        <h1 style="margin-top: 8px;">Projects</h1>
+        <p class="lead">Technical builds, from web applications to systems work. Each one has its own case study.</p>
+      </div>
+    </div>
+
+    <section class="section section--alt" style="border-top: 0;">
+      <div class="container">
+        <div class="toolbar" id="toolbar" hidden>
+          <label class="visually-hidden" for="search">Search projects</label>
+          <input class="input" id="search" type="search" placeholder="Search by title, technology or keyword" autocomplete="off">
+          <label class="visually-hidden" for="category">Filter by category</label>
+          <select class="select" id="category"></select>
+        </div>
+        <p class="mono muted" id="count" aria-live="polite" style="margin-bottom: 16px;"></p>
+        <div class="card-grid" id="grid"></div>
+        <div id="state"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="/js/public/projects.js"></script>
+</body>
+</html>
