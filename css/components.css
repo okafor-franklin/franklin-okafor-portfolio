@@ -290,3 +290,10 @@
 .markdown table { border-collapse: collapse; display: block; overflow-x: auto; }
 .markdown th, .markdown td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
 .markdown hr { border: 0; border-top: 1px solid var(--border); }
+
+/* ---------- Admin ---------- */
+#app { display: flex; flex-direction: column; min-height: 100vh; }
+.auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: var(--space-lg) var(--space-md); }
+.auth-card { width: 100%; max-width: 420px; }
+.stat { font-family: var(--font-heading); font-size: 36px; line-height: 44px; font-weight: 700; color: var(--on-surface); }
+@media (max-width: 700px) { .admin-email { display: none; } }
