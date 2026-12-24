@@ -17,7 +17,7 @@ A personal portfolio with a private admin dashboard. Plain HTML, CSS and JavaScr
 | 1 | Design foundation: colours, fonts, light/dark mode, header, footer, home and contact pages | Done. Checked in light and dark, desktop and phone. |
 | 2 | Database and security rules | Done. Run on the real Supabase project. Security test: 9 of 9 PASS. |
 | 3 | Starter content | Done. Run on the real project. |
-| 4 | Public pages, read-only | In progress. 4a done: Projects (search and filter), Project detail, About. 4b next: Home, Skills, Experience, Certifications, Journal. |
+| 4 | Public pages, read-only | In progress. Done: Home (live), Projects (search and filter), Project detail, About, Skills, Experience and Education, Certifications and Achievements. Next: Journal (needs a Markdown library and DOMPurify, awaiting approval). |
 | 5 | Admin sign-in | |
 | 6 | Projects admin (publish, pin, reorder with up/down buttons, images) | |
 | 7 | Other content admin (journal uses basic Markdown, sanitised before display) | |

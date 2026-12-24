@@ -44,6 +44,35 @@ export function paragraphs(text) {
     .map((part) => el("p", { text: part }));
 }
 
+/** "2024-01-01" -> "Jan 2024". Dates are plain calendar dates, so no time zone shifting. */
+export function formatMonthYear(value) {
+  if (!value) return "";
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en", { month: "short", year: "numeric", timeZone: "UTC" });
+}
+
+/** "Jan 2024 - Present", "Jan 2023 - Jun 2024", "Jan 2024", or "" when nothing is known. */
+export function formatDateRange(start, end, ongoing) {
+  const from = formatMonthYear(start);
+  const to = ongoing ? "Present" : formatMonthYear(end);
+  if (from && to) return `${from} \u2013 ${to}`;
+  return from || to;
+}
+
+/** A dashed "nothing here yet" card. */
+export function emptyCard(title, text) {
+  return el("div", { class: "card card--dashed" },
+    el("div", { class: "empty-state", style: "padding: 64px 24px;" },
+      title ? el("h4", { style: "color: var(--on-surface);", text: title }) : null,
+      el("p", { style: title ? "margin-top: 8px;" : "", text })));
+}
+
+/** A red-edged notice for load failures. */
+export function errorNotice(text) {
+  return el("div", { class: "notice notice--error", role: "alert", text });
+}
+
 async function loadProfile() {
   if (!isConfigured) return { ...FALLBACK };
   const { data, error } = await supabase
