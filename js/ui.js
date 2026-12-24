@@ -52,6 +52,14 @@ export function formatMonthYear(value) {
   return date.toLocaleDateString("en", { month: "short", year: "numeric", timeZone: "UTC" });
 }
 
+/** "2026-12-24T10:00:00Z" -> "24 Dec 2026". */
+export function formatDay(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+}
+
 /** "Jan 2024 - Present", "Jan 2023 - Jun 2024", "Jan 2024", or "" when nothing is known. */
 export function formatDateRange(start, end, ongoing) {
   const from = formatMonthYear(start);

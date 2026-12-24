@@ -17,7 +17,7 @@ A personal portfolio with a private admin dashboard. Plain HTML, CSS and JavaScr
 | 1 | Design foundation: colours, fonts, light/dark mode, header, footer, home and contact pages | Done. Checked in light and dark, desktop and phone. |
 | 2 | Database and security rules | Done. Run on the real Supabase project. Security test: 9 of 9 PASS. |
 | 3 | Starter content | Done. Run on the real project. |
-| 4 | Public pages, read-only | In progress. Done: Home (live), Projects (search and filter), Project detail, About, Skills, Experience and Education, Certifications and Achievements. Next: Journal (needs a Markdown library and DOMPurify, awaiting approval). |
+| 4 | Public pages, read-only | In progress. Done: Home (live), Projects (search and filter), Project detail, About, Skills, Experience and Education, Certifications and Achievements. Journal list and posts (Markdown, sanitised). 4 is complete. Next: Phase 5, admin sign-in. |
 | 5 | Admin sign-in | |
 | 6 | Projects admin (publish, pin, reorder with up/down buttons, images) | |
 | 7 | Other content admin (journal uses basic Markdown, sanitised before display) | |
@@ -103,10 +103,11 @@ Two checks are done by hand: sign-ups are off (step 3), and later, when the admi
 - **Supabase Free plan pauses inactive projects.** Supabase pauses a Free project after about 7 days of low activity and emails the owner roughly a week before. A paused project's website stops loading content until you click **Resume project** in the dashboard. A paused project can be restored for up to one year, with its data. To avoid pausing: visit the site or the Supabase dashboard at least once a week (database requests from the site count as activity), or upgrade to the Pro plan, which is never paused. Check the current rules at [Supabase: Project pausing](https://supabase.com/docs/guides/platform/free-project-pausing).
 - **Placeholders stay hidden.** There is no photo and no final biography yet, so the photo and full biography are empty and pages hide them. The skills, education and training starter entries are unpublished. Publish them from the admin when they are accurate.
 - **No phone number.** None is stored or shown.
+- **Libraries.** The only two third-party libraries besides `supabase-js` are used by the Journal, loaded from the jsDelivr CDN at exact pinned versions in `js/public/markdown.js`: `marked@18.2.0` (Markdown to HTML) and `dompurify@3.5.1` (removes anything dangerous from that HTML). Do not switch them to "latest". To upgrade, change the version number on purpose, then re-check a post that contains headings, lists, a code block and a link. Check the library's security page before choosing a version.
 
 ## Rules for working in this repository
 
 - The repository is public. Never commit passwords, secret keys, the database password, `.env` files or anything private.
 - Only the Supabase URL and **publishable** key are committed, in `js/config.js`.
-- Content from the database is always inserted as text (`textContent`), never as raw HTML. Journal Markdown will be sanitised before it is displayed.
+- Content from the database is always inserted as text (`textContent`), never as raw HTML. Journal Markdown is converted by `marked` and then sanitised by DOMPurify before it is displayed (`js/public/markdown.js`). It is the only place text becomes HTML.
 - Work on a branch per phase and merge to `main` when the phase check passes.
