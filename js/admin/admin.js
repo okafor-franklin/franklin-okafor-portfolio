@@ -3,7 +3,8 @@
 import { el, errorNotice } from "../ui.js";
 import { initThemeToggle } from "../theme.js";
 import { supabase, isConfigured } from "../supabase-client.js";
-import { signIn, signOut, currentAdmin } from "./auth.js";
+import { signIn, currentAdmin } from "./auth.js";
+import { adminHeader } from "./shell.js";
 
 const app = document.getElementById("app");
 
@@ -76,29 +77,14 @@ function tile(title, big, small) {
 async function showOverview(admin) {
   if (!admin) return showSignIn();
 
-  const themeBtn = el("button", { class: "btn btn--icon", type: "button" });
-  initThemeToggle(themeBtn);
-  const signOutBtn = el("button", { class: "btn", type: "button", text: "Sign Out" });
-  signOutBtn.addEventListener("click", async () => {
-    signOutBtn.disabled = true;
-    await signOut();
-    showSignIn();
-  });
-
   const tiles = el("div", { class: "card-grid" });
   app.replaceChildren(
-    el("header", { class: "site-header" },
-      el("div", { class: "container site-header__inner" },
-        el("span", { class: "brand" }, el("span", { class: "brand__mark", text: "FO" }), "Admin"),
-        el("div", { style: "display:flex;align-items:center;gap:12px;" },
-          el("span", { class: "mono muted admin-email", text: admin.email }),
-          el("a", { class: "btn", href: "/", text: "View Site" }),
-          signOutBtn, themeBtn))),
+    adminHeader(admin, "overview", () => showSignIn()),
     el("main", { id: "main" },
       el("div", { class: "page-head" }, el("div", { class: "container" },
         el("span", { class: "eyebrow", text: "Dashboard" }),
         el("h1", { style: "margin-top: 8px;", text: "Overview" }),
-        el("p", { class: "lead", text: "You are signed in. Content managers arrive in the next phases." }))),
+        el("p", { class: "lead", text: "You are signed in. Open Projects in the top bar to add and manage your work." }))),
       el("section", { class: "section section--alt", style: "border-top: 0;" },
         el("div", { class: "container" }, tiles))));
 

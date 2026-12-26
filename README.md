@@ -18,8 +18,8 @@ A personal portfolio with a private admin dashboard. Plain HTML, CSS and JavaScr
 | 2 | Database and security rules | Done. Run on the real Supabase project. Security test: 9 of 9 PASS. |
 | 3 | Starter content | Done. Run on the real project. |
 | 4 | Public pages, read-only | Done. Home, Projects (search and filter), Project detail, About, Skills, Experience and Education, Certifications and Achievements, Journal (Markdown, sanitised). |
-| 5 | Admin sign-in | Built: `/admin` sign-in, protected overview, sign-out. Awaiting live test. |
-| 6 | Projects admin (publish, pin, reorder with up/down buttons, images) | |
+| 5 | Admin sign-in | Done. Live-tested: sign-in, overview, sign-out. |
+| 6 | Projects admin (publish, pin, reorder with up/down buttons, images) | Built: `/admin/projects` (list) and `/admin/project` (add or edit, with screenshots). Awaiting live test. |
 | 7 | Other content admin (journal uses basic Markdown, sanitised before display) | |
 | 8 | Contact page | Done in Phase 1 (email link only) |
 | 9 | Polish and testing | |
@@ -103,6 +103,7 @@ Two checks are done by hand: sign-ups are off (step 3), and later, when the admi
 - **Supabase Free plan pauses inactive projects.** Supabase pauses a Free project after about 7 days of low activity and emails the owner roughly a week before. A paused project's website stops loading content until you click **Resume project** in the dashboard. A paused project can be restored for up to one year, with its data. To avoid pausing: visit the site or the Supabase dashboard at least once a week (database requests from the site count as activity), or upgrade to the Pro plan, which is never paused. Check the current rules at [Supabase: Project pausing](https://supabase.com/docs/guides/platform/free-project-pausing).
 - **Placeholders stay hidden.** There is no photo and no final biography yet, so the photo and full biography are empty and pages hide them. The skills, education and training starter entries are unpublished. Publish them from the admin when they are accurate.
 - **No phone number.** None is stored or shown.
+- **Projects manager.** Publish and Unpublish move a project between Draft and Published. *Pin* puts it in the group shown first on the site; the arrows order projects inside each group (pinned or not). Screenshots upload to the `portfolio-media` bucket under `projects/<project id>/`. Deleting a project, or removing a screenshot, also deletes the stored file. The first screenshot uploaded becomes the thumbnail until you choose another.
 - **Admin sign-in.** `/admin` has no sign-up option and public sign-ups are off. After a correct password the page asks the database `is_admin()`; any other account is signed straight out. That page check only decides what is shown. The real protection is Row Level Security, which refuses every write unless the signed-in user is in `site_admin`. If you forget your password, reset it in Supabase: **Authentication > Users**, open your user, and send a password recovery email or set a new password.
 - **Libraries.** The only two third-party libraries besides `supabase-js` are used by the Journal, loaded from the jsDelivr CDN at exact pinned versions in `js/public/markdown.js`: `marked@18.2.0` (Markdown to HTML) and `dompurify@3.5.1` (removes anything dangerous from that HTML). Do not switch them to "latest". To upgrade, change the version number on purpose, then re-check a post that contains headings, lists, a code block and a link. Check the library's security page before choosing a version.
 
