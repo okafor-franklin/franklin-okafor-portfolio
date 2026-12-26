@@ -9,6 +9,7 @@ import { currentAdmin, signOut } from "./auth.js";
 const LINKS = [
   { key: "overview", href: "/admin", label: "Overview" },
   { key: "projects", href: "/admin/projects", label: "Projects" },
+  { key: "journal", href: "/admin/journal", label: "Journal" },
 ];
 
 /** Returns the signed-in admin, or sends the browser to the sign-in page and returns null. */
