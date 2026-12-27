@@ -11,6 +11,11 @@ const LINKS = [
   { key: "projects", href: "/admin/projects", label: "Projects" },
   { key: "journal", href: "/admin/journal", label: "Journal" },
   { key: "profile", href: "/admin/profile", label: "Profile" },
+  { key: "skills", href: "/admin/skills", label: "Skills" },
+  { key: "experience", href: "/admin/experience", label: "Experience" },
+  { key: "education", href: "/admin/education", label: "Education" },
+  { key: "certifications", href: "/admin/certifications", label: "Certifications" },
+  { key: "achievements", href: "/admin/achievements", label: "Achievements" },
 ];
 
 /** Returns the signed-in admin, or sends the browser to the sign-in page and returns null. */

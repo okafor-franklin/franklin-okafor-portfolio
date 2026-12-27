@@ -20,7 +20,7 @@ A personal portfolio with a private admin dashboard. Plain HTML, CSS and JavaScr
 | 4 | Public pages, read-only | Done. Home, Projects (search and filter), Project detail, About, Skills, Experience and Education, Certifications and Achievements, Journal (Markdown, sanitised). |
 | 5 | Admin sign-in | Done. Live-tested: sign-in, overview, sign-out. |
 | 6 | Projects admin (publish, pin, reorder with up/down buttons, images) | Done. Live-tested: `/admin/projects` (list) and `/admin/project` (add or edit, with screenshots). |
-| 7 | Other content admin (journal uses basic Markdown, sanitised before display) | 7a Journal manager: done (`/admin/journal`, `/admin/journal-post`). 7c Profile page built (`/admin/profile`: name, bio, photo, email, social links), awaiting live test. 7b (skills, experience, certifications) and site settings to come. |
+| 7 | Other content admin (journal uses basic Markdown, sanitised before display) | 7a Journal manager: done (`/admin/journal`, `/admin/journal-post`). 7c Profile page: done. 7b Skills, Experience, Education, Certifications and Achievements managers built (one page each under `/admin/`), awaiting live test. Site settings editor not built (no public page reads them yet). |
 | 8 | Contact page | Done in Phase 1 (email link only) |
 | 9 | Polish and testing | |
 | 10 | Launch and upkeep | |
@@ -38,7 +38,7 @@ portfolio/
     theme-init.js, theme.js              light/dark mode
     ui.js                                shared header, footer, safe DOM helpers
     public/                              one script per public page
-    admin/                               one script per admin page
+    admin/                               one script per admin page (content.js runs the five simple lists)
   supabase/                              the five SQL files (see step 4)
   assets/images/                         static images (logo, favicon)
   _redirects                             Netlify clean-address rules
@@ -105,6 +105,7 @@ Two checks are done by hand: sign-ups are off (step 3), and later, when the admi
 - **No phone number.** None is stored or shown.
 - **Projects manager.** Publish and Unpublish move a project between Draft and Published. *Pin* puts it in the group shown first on the site; the arrows order projects inside each group (pinned or not). Screenshots upload to the `portfolio-media` bucket under `projects/<project id>/`. Deleting a project, or removing a screenshot, also deletes the stored file. The first screenshot uploaded becomes the thumbnail until you choose another.
 - **Profile page.** `/admin/profile` edits your name, headline, biography, public contact email, photo and social links. Empty optional fields are hidden on the site. The photo uploads to `portfolio-media` under `profile/` (public once uploaded) and replacing or removing it deletes the old file. Social links are saved one at a time and shown in the footer and on the Contact page in the order you set.
+- **Skills, Experience, Education, Certifications, Achievements.** Each has a page under `/admin/` with the same layout: a list (hidden items too) with Edit, Publish or Unpublish, Up and Down (this order is the public order) and Delete, plus an Add/Edit form at the top. New items start hidden until you tick "Show on the site". A certificate file uploads to `portfolio-media` under `certifications/` (public once uploaded) and is deleted when you replace it, remove it, or delete the certification. The pages are described by `js/admin/content-types.js` and run by `js/admin/content.js`.
 - **Admin sign-in.** `/admin` has no sign-up option and public sign-ups are off. After a correct password the page asks the database `is_admin()`; any other account is signed straight out. That page check only decides what is shown. The real protection is Row Level Security, which refuses every write unless the signed-in user is in `site_admin`. If you forget your password, reset it in Supabase: **Authentication > Users**, open your user, and send a password recovery email or set a new password.
 - **Libraries.** The only two third-party libraries besides `supabase-js` are used by the Journal, loaded from the jsDelivr CDN at exact pinned versions in `js/public/markdown.js`: `marked@18.2.0` (Markdown to HTML) and `dompurify@3.5.1` (removes anything dangerous from that HTML). Do not switch them to "latest". To upgrade, change the version number on purpose, then re-check a post that contains headings, lists, a code block and a link. Check the library's security page before choosing a version.
 

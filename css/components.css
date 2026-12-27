@@ -298,7 +298,7 @@
 .stat { font-family: var(--font-heading); font-size: 36px; line-height: 44px; font-weight: 700; color: var(--on-surface); }
 @media (max-width: 700px) { .admin-email { display: none; } }
 
-.admin-nav { display: flex; gap: var(--space-lg); }
+.admin-nav { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
 .admin-nav a { color: var(--muted); font-weight: 500; padding: 4px 0; border-bottom: 2px solid transparent; }
 .admin-nav a:hover { text-decoration: none; color: var(--on-surface); }
 .admin-nav a.is-active { color: var(--accent); border-bottom-color: var(--accent); }
