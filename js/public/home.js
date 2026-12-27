@@ -15,7 +15,7 @@ const MAX_FEATURED = 3;
 const archiveCard = () =>
   el("div", { class: "card card--dashed" },
     el("div", { class: "empty-state", style: "padding: 64px 24px;" },
-      el("h4", { style: "color: var(--on-surface);", text: "Growing Project Archive" }),
+      el("h3", { class: "h4-look", style: "color: var(--on-surface);", text: "Growing Project Archive" }),
       el("p", { style: "margin-top: 8px;", text: "New builds appear here once published." })));
 
 async function loadHero() {
@@ -42,7 +42,7 @@ async function loadFeatured() {
     featured.replaceChildren();
     return state.replaceChildren(errorNotice("Featured projects could not be loaded right now."));
   }
-  featured.replaceChildren(...(data || []).map(renderProjectCard), archiveCard());
+  featured.replaceChildren(...(data || []).map((p) => renderProjectCard(p)), archiveCard());
 }
 
 if (isConfigured) {

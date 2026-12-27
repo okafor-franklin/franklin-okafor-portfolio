@@ -26,7 +26,7 @@ async function load() {
     .filter((s) => s.href);
   if (host && links.length) {
     host.replaceChildren(
-      el("h3", { text: "Elsewhere" }),
+      el("h2", { class: "h3-look", text: "Elsewhere" }),
       ...links.map((s) =>
         el(
           "a",

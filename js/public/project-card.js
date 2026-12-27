@@ -19,7 +19,7 @@ export function thumbnailPath(images = []) {
 
 const MAX_TAGS = 5;
 
-export function renderProjectCard(project) {
+export function renderProjectCard(project, headingLevel = 3) {
   const thumb = mediaUrl(thumbnailPath(project.project_images));
   const media = thumb
     ? el("div", { class: "project-card__media" },
@@ -49,7 +49,7 @@ export function renderProjectCard(project) {
         el("span", { class: "mono muted", text: project.category }),
         el("span", { class: "badge", text: DEV_STATUS[project.dev_status] || "" })
       ),
-      el("h3", { class: "project-card__title", text: project.title }),
+      el(`h${headingLevel}`, { class: "project-card__title", text: project.title }),
       project.short_description ? el("p", { class: "muted", text: project.short_description }) : null,
       tags.length ? el("div", { class: "tag-list" }, tags) : null,
       el(

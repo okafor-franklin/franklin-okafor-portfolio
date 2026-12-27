@@ -259,8 +259,8 @@ function linksCard() {
         })));
   }
 
-  const newLabel = el("input", { class: "input", id: "new-label", type: "text", maxlength: 50, placeholder: "Label, e.g. GitHub" });
-  const newUrl = el("input", { class: "input", id: "new-url", type: "url", placeholder: "https://..." });
+  const newLabel = el("input", { class: "input", id: "new-label", type: "text", maxlength: 50, placeholder: "Label, e.g. GitHub", "aria-label": "New link label" });
+  const newUrl = el("input", { class: "input", id: "new-url", type: "url", placeholder: "https://...", "aria-label": "New link address" });
   const add = el("button", { class: "btn btn--primary", type: "button", text: "Add Link" });
   add.addEventListener("click", () => {
     const problem = check(newLabel.value, newUrl.value);

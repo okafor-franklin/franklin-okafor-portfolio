@@ -46,7 +46,7 @@ function render() {
   }
   state.replaceChildren();
   count.textContent = `Showing ${shown.length} of ${projects.length} project${projects.length === 1 ? "" : "s"}`;
-  grid.replaceChildren(...shown.map(renderProjectCard));
+  grid.replaceChildren(...shown.map((p) => renderProjectCard(p, 2)));
 }
 
 function fillCategories() {

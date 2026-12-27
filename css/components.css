@@ -109,6 +109,7 @@
 .btn--primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn--primary:hover { opacity: 0.9; border-color: var(--accent); }
 .btn--danger { color: var(--error); border-color: var(--error); }
+:root[data-theme="dark"] .btn--danger { color: #fca5a5; border-color: #f87171; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn--icon { width: 38px; min-height: 38px; padding: 0; }
 .btn svg { width: 18px; height: 18px; }
@@ -148,7 +149,10 @@
 .project-card__media img { width: 100%; height: 100%; object-fit: cover; }
 .project-card__body { padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-sm); flex: 1; }
 .project-card__meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.project-card__title { font-size: 20px; }
+.project-card__title { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: 0; }
+.h4-look { font-family: var(--font-body); font-size: 16px; line-height: 24px; font-weight: 600; letter-spacing: 0; }
+.h3-look { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: 0; }
+.project-card__footer a { display: inline-flex; align-items: center; min-height: 24px; padding: 0 4px; margin: 0 -4px; }
 .project-card__footer {
   margin-top: auto;
   padding-top: var(--space-md);
@@ -210,7 +214,7 @@
 }
 .textarea { min-height: 96px; resize: vertical; }
 .input::placeholder, .textarea::placeholder { color: var(--muted); }
-.input:focus, .select:focus, .textarea:focus { border-color: var(--accent); outline: none; }
+.input:focus, .select:focus, .textarea:focus { border-color: var(--accent); }
 
 /* ---------- States ---------- */
 .empty-state {
@@ -301,7 +305,7 @@
 .admin-nav { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
 .admin-nav a { color: var(--muted); font-weight: 500; padding: 4px 0; border-bottom: 2px solid transparent; }
 .admin-nav a:hover { text-decoration: none; color: var(--on-surface); }
-.admin-nav a.is-active { color: var(--accent); border-bottom-color: var(--accent); }
+.admin-nav a.is-active { color: var(--accent-text); border-bottom-color: var(--accent); }
 
 .admin-row { display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; }
 .admin-row__main { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }

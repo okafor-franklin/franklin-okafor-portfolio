@@ -30,7 +30,7 @@ async function load() {
           el("div", { class: "project-card__meta" },
             el("span", { class: "mono muted", text: formatDay(post.published_at) }),
             post.topic ? el("span", { class: "badge", text: post.topic }) : null),
-          el("h3", { text: post.title }),
+          el("h2", { class: "h3-look", text: post.title }),
           post.summary ? el("p", { class: "muted", text: post.summary }) : null,
           el("p", {}, el("a", { href: `/journal/${encodeURIComponent(post.slug)}`, text: "Read Post" })))))
   );
