@@ -23,8 +23,8 @@ A personal portfolio with a private admin dashboard. Plain HTML, CSS and JavaScr
 | 7 | Other content admin (journal uses basic Markdown, sanitised before display) | 7a Journal manager: done (`/admin/journal`, `/admin/journal-post`). 7c Profile page: done. 7b Skills, Experience, Education, Certifications and Achievements managers built (one page each under `/admin/`), awaiting live test. Site settings editor not built (no public page reads them yet). |
 | 8 | Contact page | Done in Phase 1 (email link only) |
 | 9 | Polish and testing | Done. Accessibility fixes, favicon and share-preview tags, live-tested. |
-| 9b | Security hardening | Built, awaiting upload: `_headers` (security headers), `_redirects` hides `supabase/`, `README.md` and `.gitignore` from the live site, `is_admin()` no longer callable by visitors, admin signs out after 30 minutes of inactivity. |
-| 10 | Launch and upkeep | |
+| 9b | Security hardening | Done and live-tested (10 of 10 PASS, headers present): `_headers` (security headers), `_redirects` hides `supabase/`, `README.md` and `.gitignore` from the live site, `is_admin()` no longer callable by visitors, admin signs out after 30 minutes of inactivity. |
+| 10 | Launch and upkeep | See the checklist and recovery guide below. |
 
 ## Folder layout
 
@@ -98,6 +98,36 @@ Two checks are done by hand: sign-ups are off (step 3), and later, when the admi
 1. Sign in at netlify.com, choose **Add new site > Import an existing project**, and pick this GitHub repository.
 2. Leave the build command empty and set the publish directory to `.` (the project root).
 3. Deploy. Netlify gives you a free `*.netlify.app` address. You can rename it under **Site configuration > Change site name**.
+
+## Launch checklist
+
+Tick each one yourself before sharing the link widely.
+
+- [ ] `tests.sql` shows 10 rows, all PASS (re-run it after any change to `policies.sql`).
+- [ ] The browser self-test shows no FAIL rows on the live site.
+- [ ] Public sign-ups are off: Supabase > Authentication > Sign In / Providers > "Allow new users to sign up" is **off**.
+- [ ] 2-step verification is on for GitHub, Supabase and Netlify.
+- [ ] The admin password is long and unique (a password manager is best).
+- [ ] Every page you want visible is **Published** in the admin area (drafts stay private).
+- [ ] You opened the live site on a phone and in a private window, and each page loads.
+- [ ] The share link shows your name and picture when pasted into WhatsApp or LinkedIn.
+- [ ] The contact email on the Contact page is the one you want the public to use.
+
+## Recovery guide
+
+**Supabase paused the project (free plan, about 7 days with no activity).** The site shows no content. Sign in at supabase.com, open the project and press **Restore project**. A paused free project can be restored for 90 days; after that you can only download its data. Visiting the site or the admin area at least once a week keeps it awake.
+
+**You forgot the admin password.** In Supabase open Authentication > Users, find your admin user and send a password recovery email, or set a new password there. Your data is not affected.
+
+**You think someone has your admin password.** Change the password in Supabase (Authentication > Users) straight away, then sign out of other devices. Check the content in the admin area. Anything unexpected can be edited or deleted there.
+
+**You think the publishable key leaked.** It is public by design and cannot write anything on its own, because Row Level Security blocks that. If you still want a new one, create it in Supabase under Project Settings > API Keys, put the new value in `js/config.js`, commit, then disable the old one.
+
+**A secret key or the database password was ever committed or pasted somewhere.** Treat it as leaked: rotate or reset it in Supabase immediately, then tell the person helping you.
+
+**A change broke the live site.** In Netlify open Deploys, choose the last good deploy and press **Publish deploy**. Then fix the problem in GitHub and let the next deploy replace it. Deleting `_headers` turns the security headers off if you suspect they cause the problem.
+
+**The Supabase project URL changes.** Update `js/config.js` and the `connect-src` line in `_headers`, then commit both.
 
 ## Things to know
 
