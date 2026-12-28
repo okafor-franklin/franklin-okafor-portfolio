@@ -5,6 +5,7 @@ import { el } from "../ui.js";
 import { initThemeToggle } from "../theme.js";
 import { isConfigured } from "../supabase-client.js";
 import { currentAdmin, signOut } from "./auth.js";
+import { startIdleGuard, resetIdleGuard } from "./idle.js";
 
 const LINKS = [
   { key: "overview", href: "/admin", label: "Overview" },
@@ -30,11 +31,13 @@ export async function requireAdmin() {
 
 /** The top bar. `active` is the key of the current page; `onSignedOut` replaces the default redirect. */
 export function adminHeader(admin, active, onSignedOut) {
+  startIdleGuard();   // signs you out after 30 minutes without activity
   const themeBtn = el("button", { class: "btn btn--icon", type: "button" });
   initThemeToggle(themeBtn);
   const signOutBtn = el("button", { class: "btn", type: "button", text: "Sign Out" });
   signOutBtn.addEventListener("click", async () => {
     signOutBtn.disabled = true;
+    resetIdleGuard();
     await signOut();
     if (onSignedOut) onSignedOut();
     else window.location.replace("/admin");

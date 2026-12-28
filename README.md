@@ -15,14 +15,15 @@ A personal portfolio with a private admin dashboard. Plain HTML, CSS and JavaScr
 | --- | --- | --- |
 | 0 | Setup: GitHub, Supabase, Netlify | Done. Site is live on Netlify and deploys from `main`. |
 | 1 | Design foundation: colours, fonts, light/dark mode, header, footer, home and contact pages | Done. Checked in light and dark, desktop and phone. |
-| 2 | Database and security rules | Done. Run on the real Supabase project. Security test: 9 of 9 PASS. |
+| 2 | Database and security rules | Done. Run on the real Supabase project. Security test: 10 of 10 PASS (after the `is_admin()` hardening below). |
 | 3 | Starter content | Done. Run on the real project. |
 | 4 | Public pages, read-only | Done. Home, Projects (search and filter), Project detail, About, Skills, Experience and Education, Certifications and Achievements, Journal (Markdown, sanitised). |
 | 5 | Admin sign-in | Done. Live-tested: sign-in, overview, sign-out. |
 | 6 | Projects admin (publish, pin, reorder with up/down buttons, images) | Done. Live-tested: `/admin/projects` (list) and `/admin/project` (add or edit, with screenshots). |
 | 7 | Other content admin (journal uses basic Markdown, sanitised before display) | 7a Journal manager: done (`/admin/journal`, `/admin/journal-post`). 7c Profile page: done. 7b Skills, Experience, Education, Certifications and Achievements managers built (one page each under `/admin/`), awaiting live test. Site settings editor not built (no public page reads them yet). |
 | 8 | Contact page | Done in Phase 1 (email link only) |
-| 9 | Polish and testing | Accessibility fixes, favicon and share-preview tags built, awaiting live test. |
+| 9 | Polish and testing | Done. Accessibility fixes, favicon and share-preview tags, live-tested. |
+| 9b | Security hardening | Built, awaiting upload: `_headers` (security headers), `_redirects` hides `supabase/`, `README.md` and `.gitignore` from the live site, `is_admin()` no longer callable by visitors, admin signs out after 30 minutes of inactivity. |
 | 10 | Launch and upkeep | |
 
 ## Folder layout
@@ -75,7 +76,7 @@ Open **SQL Editor > New query**, paste one file at a time, and click **Run**. Th
 | 4 | `supabase/seed.sql` | Adds starter content: your profile and email, GitHub and LinkedIn links, OfficeHour (published and pinned) and Velocity (draft). Skills, education and training are added **unpublished**. Safe to run twice. |
 | 5 | `supabase/tests.sql` | Security test. Pretends to be a signed-out visitor. Changes no data. |
 
-`tests.sql` returns a table of **9 rows, each starting with PASS**. Any FAIL or error means: stop and do not launch. What the nine checks show:
+`tests.sql` returns a table of **10 rows, each starting with PASS**. Any FAIL or error means: stop and do not launch. What the ten checks show:
 
 | # | A visitor who is not signed in... | Proves |
 | --- | --- | --- |
@@ -88,6 +89,7 @@ Open **SQL Editor > New query**, paste one file at a time, and click **Run**. Th
 | 7 | cannot read the admin list | nobody can see who the owner is |
 | 8 | cannot upload files | the public cannot upload to Storage |
 | 9 | cannot list stored files | the public cannot browse your storage |
+| 10 | cannot call `is_admin()` | visitors cannot even ask who the owner is |
 
 Two checks are done by hand: sign-ups are off (step 3), and later, when the admin exists in Phase 5, you can sign in and confirm you **can** add and edit a project.
 
@@ -98,6 +100,10 @@ Two checks are done by hand: sign-ups are off (step 3), and later, when the admi
 3. Deploy. Netlify gives you a free `*.netlify.app` address. You can rename it under **Site configuration > Change site name**.
 
 ## Things to know
+
+- **Security headers.** `_headers` sets a Content Security Policy and other headers on every page. Its `connect-src` lists the Supabase project URL, so if the project URL ever changes, change it there too. Deleting `_headers` turns the headers off.
+- **Hidden files.** `_redirects` makes `/supabase/*`, `/README.md` and `/.gitignore` return 404 on the live site (they stay on GitHub).
+- **Idle sign-out.** The admin area signs you out after 30 minutes without activity, with a warning from minute 28.
 
 - **Draft images are not secret.** There is one public storage bucket. A draft project's screenshots are not listed anywhere, but anyone who has the exact image address can open it. Do not upload anything private as a draft screenshot. A private bucket can be added later if needed.
 - **Supabase Free plan pauses inactive projects.** Supabase pauses a Free project after about 7 days of low activity and emails the owner roughly a week before. A paused project's website stops loading content until you click **Resume project** in the dashboard. A paused project can be restored for up to one year, with its data. To avoid pausing: visit the site or the Supabase dashboard at least once a week (database requests from the site count as activity), or upgrade to the Pro plan, which is never paused. Check the current rules at [Supabase: Project pausing](https://supabase.com/docs/guides/platform/free-project-pausing).

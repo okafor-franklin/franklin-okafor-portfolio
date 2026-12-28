@@ -1,4 +1,11 @@
 # Netlify redirect rules. Netlify already serves /about as about.html ("pretty URLs").
+
+# Developer files stay on GitHub. The live site answers "not found" for them.
+# (The "!" makes the rule win even though the files exist.)
+/supabase/*   /404.html   404!
+/README.md    /404.html   404!
+/.gitignore   /404.html   404!
+
 # One page template handles every project, chosen by the slug in the address.
 /projects/:slug   /project.html?slug=:slug   200
 /journal/:slug    /journal-post.html?slug=:slug   200

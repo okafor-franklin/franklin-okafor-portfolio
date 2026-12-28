@@ -1,6 +1,6 @@
 // Project settings. Safe to commit: the Supabase URL and the PUBLISHABLE key are public by design.
 // Row Level Security in Supabase (see supabase/policies.sql) is what protects the data.
-// NEVER put a Supabase SECRET key, the old service_role key or the database password in this
+// NEVER put a Supabase SECRET key, any legacy admin key or the database password in this
 // file or anywhere in this repository.
 //
 // This is a static site with no build step, so environment variables (such as the

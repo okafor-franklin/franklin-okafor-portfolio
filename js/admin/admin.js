@@ -5,16 +5,17 @@ import { initThemeToggle } from "../theme.js";
 import { supabase, isConfigured } from "../supabase-client.js";
 import { signIn, currentAdmin } from "./auth.js";
 import { adminHeader } from "./shell.js";
+import { markActive } from "./idle.js";
 
 const app = document.getElementById("app");
 
 // ---------- Sign-in view ----------
 
-function showSignIn(message = "") {
+function showSignIn(message = "", info = "") {
   const email = el("input", { class: "input", id: "email", type: "email", autocomplete: "username", required: true });
   const password = el("input", { class: "input", id: "password", type: "password", autocomplete: "current-password", required: true });
   const submit = el("button", { class: "btn btn--primary", type: "submit", text: "Sign In" });
-  const status = el("div", { "aria-live": "polite" }, message ? errorNotice(message) : null);
+  const status = el("div", { "aria-live": "polite" }, message ? errorNotice(message) : info ? el("div", { class: "notice", role: "status", text: info }) : null);
 
   const form = el("form", { class: "stack", style: "display:flex;flex-direction:column;gap:16px;", novalidate: true },
     el("div", { class: "field" }, el("label", { for: "email", text: "Email" }), email),
@@ -31,7 +32,7 @@ function showSignIn(message = "") {
     submit.textContent = "Signing in...";
     status.replaceChildren();
     const result = await signIn(email.value.trim(), password.value);
-    if (result.ok) return showOverview(await currentAdmin());
+    if (result.ok) { markActive(); return showOverview(await currentAdmin()); }
     password.value = "";
     submit.disabled = false;
     submit.textContent = "Sign In";
@@ -111,6 +112,7 @@ async function start() {
   try {
     const admin = await currentAdmin();
     if (admin) await showOverview(admin);
+    else if (new URLSearchParams(window.location.search).get("expired") === "1") showSignIn("", "You were signed out after 30 minutes of inactivity. Please sign in again.");
     else showSignIn();
   } catch {
     showSignIn("Could not reach the server. Check your connection and try again.");

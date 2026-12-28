@@ -2,7 +2,7 @@
 -- Security checks  (run LAST, after seed.sql)
 --
 -- Pretends to be a signed-out visitor and tries things a visitor must NOT
--- be able to do. The Results panel shows a table with 9 rows. Every row
+-- be able to do. The Results panel shows a table with 10 rows. Every row
 -- must start with PASS. Any FAIL, or any error, means a rule is wrong:
 -- do not launch.
 --
@@ -109,6 +109,11 @@ begin
   insert into test_results values (9, case when n = 0
     then 'PASS 9: visitor cannot list stored files'
     else format('FAIL 9: visitor can list %s file(s)', n) end);
+
+  -- 10. Visitor cannot call is_admin().
+  insert into test_results values (10, case when not has_function_privilege('anon', 'public.is_admin()', 'execute')
+    then 'PASS 10: visitor cannot call is_admin()'
+    else 'FAIL 10: visitor can call is_admin()' end);
 end $$;
 
 reset role;   -- back to normal
@@ -116,5 +121,5 @@ reset role;   -- back to normal
 select result from test_results order by n;
 
 -- Two checks the SQL cannot do. Do them by hand:
---   10. Authentication > Providers > Email: "Allow new users to sign up" is OFF.
---   11. Sign in as yourself in the admin (Phase 5) and confirm you CAN add and edit a project.
+--   11. Authentication > Providers > Email: "Allow new users to sign up" is OFF.
+--   12. Sign in as yourself in the admin (Phase 5) and confirm you CAN add and edit a project.

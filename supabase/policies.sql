@@ -49,6 +49,12 @@ grant select, insert, update, delete on
   public.achievements, public.certifications, public.journal_posts
 to authenticated;
 
+-- ---------- Who may call is_admin() ----------
+-- Only signed-in users need it (the admin sign-in check and the owner rules below).
+-- A signed-out visitor has no reason to call it, so remove that. Safe to re-run.
+revoke execute on function public.is_admin() from public, anon;
+grant execute on function public.is_admin() to authenticated;
+
 -- ---------- Public read rules ----------
 -- Always-visible content (single rows and links).
 drop policy if exists "public read profile" on public.profile;
